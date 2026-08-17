@@ -3,6 +3,7 @@ import RecruiterSnapshot from '../sections/RecruiterSnapshot';
 import FeaturedProjects from '../sections/FeaturedProjects';
 import ContactCTA from '../sections/ContactCTA';
 
+import SkillsHighlight from '../sections/SkillsHighlight';
 import ProofOfWorkHighlight from '../sections/ProofOfWorkHighlight';
 
 export default function Home() {
@@ -10,6 +11,7 @@ export default function Home() {
     <div className="flex flex-col gap-12">
       <Hero />
       <RecruiterSnapshot />
+      <SkillsHighlight />
       <FeaturedProjects />
       <ProofOfWorkHighlight />
       <ContactCTA />
