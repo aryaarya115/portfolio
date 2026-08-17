@@ -11,7 +11,7 @@ export default function RecruiterSnapshot() {
   ];
 
   return (
-    <section className="py-24 border-t border-border-beige">
+    <section className="py-24 border-t border-border-beige bg-cream-alt">
       <AnimatedHeading text="AT A GLANCE" className="text-3xl md:text-5xl font-semibold mb-12" />
       
       <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
