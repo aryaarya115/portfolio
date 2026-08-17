@@ -26,7 +26,7 @@ export default function ProofOfWorkHighlight() {
   };
 
   return (
-    <section className="py-24 border-t border-border-beige w-full bg-cream-alt">
+    <section className="py-24 w-full full-bleed-cream-alt">
       <div className="max-w-7xl mx-auto px-4 md:px-6">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
           <div className="max-w-2xl">

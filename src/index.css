@@ -57,6 +57,44 @@
   .backface-hidden {
     backface-visibility: hidden;
   }
+  
+  .full-bleed-cream-alt {
+    position: relative;
+    z-index: 1;
+  }
+  .full-bleed-cream-alt::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    right: 50%;
+    width: 100vw;
+    height: 100%;
+    background-color: var(--color-cream-alt);
+    margin-left: -50vw;
+    margin-right: -50vw;
+    z-index: -1;
+    border-top: 1px solid var(--color-border-beige);
+  }
+
+  .full-bleed-beige {
+    position: relative;
+    z-index: 1;
+  }
+  .full-bleed-beige::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    right: 50%;
+    width: 100vw;
+    height: 100%;
+    background-color: rgba(235, 229, 219, 0.4);
+    margin-left: -50vw;
+    margin-right: -50vw;
+    z-index: -1;
+    border-top: 1px solid var(--color-border-beige);
+  }
 }
 
 @layer components {

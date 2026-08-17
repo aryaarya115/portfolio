@@ -16,7 +16,7 @@ export default function FeaturedProjects() {
   };
 
   return (
-    <section id="work" className="py-24 border-t border-border-beige mt-12 bg-beige/40">
+    <section id="work" className="py-24 mt-12 full-bleed-beige">
       {/* Header Section */}
       <header className="mb-12">
         <AnimatedHeading text="FEATURED WORK" className="text-4xl md:text-5xl font-semibold text-ink mb-4" />

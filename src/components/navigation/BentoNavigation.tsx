@@ -3,9 +3,11 @@ import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Code2, Mail, FileDown, ArrowUpRight, Terminal, Database, Cpu, Cloud, Box, Search, Utensils, Palette } from 'lucide-react';
 import { portfolio } from '../../data/portfolio';
+import { useNavigate } from 'react-router-dom';
 
 export default function BentoNavigation() {
   const [isOpen, setIsOpen] = useState(false);
+  const navigate = useNavigate();
 
   // Close on ESC
   useEffect(() => {
@@ -44,7 +46,8 @@ export default function BentoNavigation() {
     }
 
     if (routeMap[id]) {
-      window.location.href = routeMap[id];
+      navigate(routeMap[id]);
+      window.scrollTo(0, 0); // Ensure scroll to top on navigation
     }
   };
 
