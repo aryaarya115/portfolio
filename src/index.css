@@ -1,18 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-serif: 'Playfair Display', ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   
-  --color-cream: #F6F1E8;
-  --color-cream-alt: #FBF8F2;
-  --color-ink: #29241F;
+  --color-cream: #F8F5EF;
+  --color-cream-alt: #FDFBF7;
+  --color-ink: #1A1612;
   --color-muted: #756D64;
   --color-tertiary: #9B9389;
   --color-beige: #EDE5D8;
   --color-beige-alt: #E5DACB;
   --color-border-beige: #D9CFC0;
-  --color-terracotta: #C96F45;
+  --color-terracotta: #C15B3D;
   --color-gold: #C79A58;
 
   --radius-bento: 0.75rem;

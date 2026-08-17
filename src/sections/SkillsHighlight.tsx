@@ -27,7 +27,31 @@ const skillCategories = [
 // Let's adjust imports and icons
 import { Cloud } from 'lucide-react';
 
+import AnimatedHeading from '../components/AnimatedHeading';
+
+import { motion } from 'framer-motion';
+import type { Variants } from 'framer-motion';
+
 export default function SkillsHighlight() {
+  const container: Variants = {
+    hidden: { opacity: 0 },
+    show: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.15,
+      }
+    }
+  };
+
+  const item: Variants = {
+    hidden: { opacity: 0, x: -50 },
+    show: { 
+      opacity: 1, 
+      x: 0,
+      transition: { type: "spring", stiffness: 100, damping: 20 }
+    }
+  };
+
   return (
     <section className="py-24 border-t border-border-beige w-full">
       <div className="max-w-7xl mx-auto px-4 md:px-6">
@@ -36,9 +60,7 @@ export default function SkillsHighlight() {
             <span className="text-[10px] md:text-xs uppercase tracking-[0.25em] text-terracotta font-bold mb-4 block">
               Technical Arsenal
             </span>
-            <h2 className="text-4xl md:text-6xl font-semibold leading-tight text-ink tracking-tight">
-              Core Skills
-            </h2>
+            <AnimatedHeading text="Core Skills" className="text-4xl md:text-6xl font-semibold leading-tight text-ink tracking-tight" />
           </div>
           <Link 
             to="/skills" 
@@ -48,9 +70,19 @@ export default function SkillsHighlight() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+        <motion.div 
+          variants={container}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: "-100px" }}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8"
+        >
           {skillCategories.map((category, index) => (
-            <div key={index} className="bg-[#FBF8F2] border border-[#EAE3D6] rounded-[32px] p-8 flex flex-col h-full hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group">
+            <motion.div 
+              variants={item}
+              key={index} 
+              className="bg-[#FBF8F2] border border-[#EAE3D6] rounded-[32px] p-8 flex flex-col h-full hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group"
+            >
               <div className="w-12 h-12 rounded-full bg-cream border border-[#D9CFC0] flex items-center justify-center text-terracotta mb-6 group-hover:scale-110 transition-transform">
                 <category.icon size={24} strokeWidth={1.5} />
               </div>
@@ -65,9 +97,9 @@ export default function SkillsHighlight() {
                   </span>
                 ))}
               </div>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

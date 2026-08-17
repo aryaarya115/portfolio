@@ -1,5 +1,6 @@
 import { portfolio } from '../data/portfolio';
 import { Mail, BarChart2 } from 'lucide-react';
+import AnimatedHeading from '../components/AnimatedHeading';
 
 export default function ContactCTA() {
   return (
@@ -12,10 +13,10 @@ export default function ContactCTA() {
             <span className="text-[10px] md:text-[11px] uppercase tracking-[0.25em] text-muted font-bold mb-8 block">
               Let's Collaborate
             </span>
-            <h2 className="text-5xl md:text-7xl lg:text-[80px] font-semibold leading-[1.1] text-ink mb-6 tracking-tight">
-              Let's build <br className="hidden lg:block"/> something <br className="hidden lg:block"/>
-              <span className="font-serif italic text-[#788697] font-normal">worth shipping.</span>
-            </h2>
+            <AnimatedHeading 
+              text={"Let's build something\nworth shipping."}
+              className="text-5xl md:text-7xl lg:text-[80px] font-semibold leading-[1.1] text-ink mb-6 tracking-tight" 
+            />
             <p className="text-[15px] md:text-base text-muted max-w-md font-medium">
               Open to full-time roles, internships and freelance collaborations for 2026.
             </p>

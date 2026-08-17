@@ -2,21 +2,48 @@ import { useState } from 'react';
 import { useLocation, Link } from 'react-router-dom';
 import BentoNavigation from './BentoNavigation';
 import { Home } from 'lucide-react';
+import { motion, useScroll, useMotionValueEvent } from 'framer-motion';
 
 export default function Navbar() {
   const location = useLocation();
   const isHome = location.pathname === '/';
   const [isHovered, setIsHovered] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const { scrollY } = useScroll();
+
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    const previous = scrollY.getPrevious() ?? 0;
+    if (latest > previous && latest > 150) {
+      setHidden(true);
+    } else {
+      setHidden(false);
+    }
+  });
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   return (
-    <header className="fixed top-0 left-0 w-full z-40 px-4 py-4 md:px-6 lg:px-12 bg-cream/80 backdrop-blur-md border-b border-border-beige/50 pointer-events-auto transition-all shadow-sm">
+    <motion.header 
+      variants={{
+        visible: { y: 0 },
+        hidden: { y: "-100%" },
+      }}
+      animate={hidden ? "hidden" : "visible"}
+      transition={{ duration: 0.35, ease: "easeInOut" }}
+      className="fixed top-0 left-0 w-full z-40 px-4 py-4 md:px-6 lg:px-12 bg-cream/80 backdrop-blur-md border-b border-border-beige/50 pointer-events-auto transition-colors shadow-sm"
+    >
       <div className="flex justify-between items-center w-full max-w-7xl mx-auto">
         {/* Left Side: Name / Home Link */}
         <div className="relative z-50">
           {isHome ? (
-            <div className="px-4 py-2 font-medium text-ink tracking-wide">
+            <button 
+              onClick={scrollToTop}
+              className="px-4 py-2 font-medium text-ink tracking-wide cursor-pointer focus:outline-none"
+            >
               KAPIL KUMAR ARYA
-            </div>
+            </button>
           ) : (
             <Link 
               to="/"
@@ -59,6 +86,6 @@ export default function Navbar() {
           <BentoNavigation />
         </div>
       </div>
-    </header>
+    </motion.header>
   );
 }

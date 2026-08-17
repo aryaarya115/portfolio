@@ -1,3 +1,5 @@
+import AnimatedHeading from '../components/AnimatedHeading';
+
 export default function RecruiterSnapshot() {
   const stats = [
     { value: "9.08", label: "CGPA" },
@@ -10,7 +12,7 @@ export default function RecruiterSnapshot() {
 
   return (
     <section className="py-24 border-t border-border-beige">
-      <h2 className="text-3xl md:text-5xl font-semibold mb-12">AT A GLANCE</h2>
+      <AnimatedHeading text="AT A GLANCE" className="text-3xl md:text-5xl font-semibold mb-12" />
       
       <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
         {stats.map((stat, i) => (
